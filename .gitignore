@@ -1,0 +1,19 @@
+# Frontend
+frontend/.env*
+!frontend/.env.example
+frontend/node_modules/
+frontend/.next/
+
+# Backend secrets
+**/src/main/resources/application.properties
+**/src/main/resources/application-*.properties
+**/.env
+**/.env.*
+
+# Build files
+**/target/
+
+# IDE
+.idea/
+**/.idea/
+*.iml
