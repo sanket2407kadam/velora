@@ -1,4 +1,3 @@
-
 # VELORA – Premium Men's Fashion
 
 **VELORA** is a premium men's fashion e-commerce platform designed to deliver a modern, elegant, and seamless online shopping experience. It focuses on timeless menswear, refined essentials, and contemporary styles.
@@ -7,9 +6,9 @@ Developed under **SK Solution**.
 
 ## Project Overview
 
-VELORA aims to provide customers with a complete online fashion shopping experience, including product discovery, shopping cart management, secure authentication, checkout, and order management.
+VELORA is a full-stack men's fashion e-commerce platform that provides customers with an online shopping experience, including product discovery, shopping cart management, authentication, checkout, and order management.
 
-The project is being developed with a scalable full-stack architecture using modern frontend and backend technologies.
+The application follows a scalable architecture with a **Next.js frontend** and a **Java Spring Boot backend**, supported by a PostgreSQL database.
 
 ## Technology Stack
 
@@ -24,7 +23,7 @@ The project is being developed with a scalable full-stack architecture using mod
 - TanStack Query
 - Lucide React
 
-### Backend (Planned)
+### Backend
 - Java 17
 - Spring Boot
 - Spring Security
@@ -33,19 +32,19 @@ The project is being developed with a scalable full-stack architecture using mod
 - JWT Authentication
 - Maven
 
-### Database (Planned)
+### Database
 - PostgreSQL
 
-### Payment Integration (Planned)
-- Razorpay
+### Payment Integration
 - Cash on Delivery (COD)
+- Razorpay (Planned)
 
 ### Tools
 - Visual Studio Code
+- IntelliJ IDEA
 - Git
 - GitHub
 - Postman
-- IntelliJ IDEA
 
 ## Features
 
@@ -55,15 +54,18 @@ The project is being developed with a scalable full-stack architecture using mod
 - Product listing and product details
 - Product search and filtering
 - Shopping cart
-- Wishlist
+- Wishlist interface
 - Customer registration and login
+- JWT-based authentication
 - Forgot password interface
 - Checkout interface
 - Payment method selection
-- Order management
+- Order management interface
 
 ### Admin Dashboard
-- Dashboard overview
+- Dashboard overview with business statistics
+- Revenue and order analytics
+- Weekly sales overview
 - Product management
 - Category management
 - Order management
@@ -71,7 +73,18 @@ The project is being developed with a scalable full-stack architecture using mod
 - Inventory management
 - Coupon management
 - Returns management
-- Sales analytics
+- Top-selling products
+- Low-stock inventory alerts
+
+### Backend API
+- RESTful API architecture
+- User authentication
+- JWT-based security
+- Role-based access control
+- Admin-protected endpoints
+- Product and order data management
+- Dashboard statistics API
+- PostgreSQL database integration
 
 ## Project Structure
 
@@ -81,10 +94,15 @@ VELORA/
 ├── frontend/
 │   ├── app/
 │   │   ├── admin/
-│   │   │   ├── analytics/
-│   │   │   ├── customers/
+│   │   │   ├── dashboard/
+│   │   │   ├── products/
+│   │   │   ├── categories/
 │   │   │   ├── orders/
-│   │   │   └── returns/
+│   │   │   ├── customers/
+│   │   │   ├── inventory/
+│   │   │   ├── coupons/
+│   │   │   ├── returns/
+│   │   │   └── analytics/
 │   │   │
 │   │   ├── cart/
 │   │   ├── checkout/
@@ -105,7 +123,25 @@ VELORA/
 │   ├── types/
 │   └── package.json
 │
-├── backend/              # Spring Boot backend (planned)
+├── backend/
+│   └── velora/
+│       └── velora/
+│           ├── src/
+│           │   ├── main/
+│           │   │   ├── java/
+│           │   │   │   └── com/velora/velora/
+│           │   │   │       ├── config/
+│           │   │   │       ├── controller/
+│           │   │   │       ├── dto/
+│           │   │   │       ├── entity/
+│           │   │   │       ├── repository/
+│           │   │   │       ├── security/
+│           │   │   │       └── service/
+│           │   │   │
+│           │   │   └── resources/
+│           │   └── test/
+│           ├── pom.xml
+│           └── mvnw
 │
 ├── .gitignore
 └── README.md
@@ -119,8 +155,11 @@ Make sure you have installed:
 
 - Node.js 20.9 or later
 - npm
+- Java JDK 17
+- Maven (or use the included Maven Wrapper)
+- PostgreSQL
 - Git
-- Visual Studio Code
+- Visual Studio Code or IntelliJ IDEA
 
 ### 1. Clone the Repository
 
@@ -128,35 +167,68 @@ Make sure you have installed:
 git clone https://github.com/sanket2407kadam/velora.git
 ```
 
-### 2. Navigate to Frontend
+### 2. Navigate to the Project
 
 ```bash
-cd velora/frontend
+cd velora
 ```
 
-### 3. Install Dependencies
+### 3. Setup Frontend
 
 ```bash
+cd frontend
 npm install
 ```
 
-### 4. Configure Environment Variables
-
-Create a `.env.local` file inside the `frontend` directory.
+Create a `.env.local` file inside the `frontend` directory:
 
 ```env
 NEXT_PUBLIC_APP_NAME=VELORA
 NEXT_PUBLIC_APP_URL=http://localhost:3000
-NEXT_PUBLIC_API_URL=http://localhost:8080/api/v1
+NEXT_PUBLIC_API_URL=http://localhost:8080
 ```
 
-### 5. Run the Development Server
+Start the frontend:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Frontend URL:
+
+```text
+http://localhost:3000
+```
+
+### 4. Setup Backend
+
+Open another terminal and navigate to:
+
+```bash
+cd backend/velora/velora
+```
+
+Configure your PostgreSQL database and application environment variables in your local, untracked `application.properties` file.
+
+Set the required database connection details and JWT secret according to your backend configuration.
+
+Run the Spring Boot application:
+
+```bash
+./mvnw spring-boot:run
+```
+
+On Windows Command Prompt or Git Bash, you can also use:
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+Backend URL:
+
+```text
+http://localhost:8080
+```
 
 ## Design Philosophy
 
@@ -173,26 +245,29 @@ VELORA follows a premium editorial design approach.
 
 **Frontend:** In Progress
 
-**Backend:** Planned
+**Backend:** Implemented and under active development
 
-**Database Integration:** Planned
+**Database Integration:** PostgreSQL
 
-**Payment Gateway Integration:** Planned
+**Authentication:** JWT-based authentication
 
-> Some current frontend features use demonstration data and browser local storage. Backend authentication, persistent order management, and real payment processing are not yet implemented.
+**Admin Dashboard:** Dashboard UI and backend statistics API
+
+**Payment Gateway:** Razorpay integration planned
+
+Some storefront features may still use demonstration data or browser local storage. Features requiring persistent backend integration and real payment processing are being developed progressively.
 
 ## Future Enhancements
 
-- Spring Boot REST API integration
-- PostgreSQL database integration
-- Secure JWT authentication and role-based access
-- Real product and inventory management
+- Complete frontend and backend integration
+- Real-time product and inventory synchronization
+- Complete order lifecycle management
 - Razorpay payment gateway integration
-- Order tracking and management
 - Email notifications
 - Cloud image storage
 - Automated testing
 - Production deployment
+- Performance and security improvements
 
 ## Developer
 
@@ -205,7 +280,6 @@ VELORA follows a premium editorial design approach.
 
 <p align="center">
   <strong>VELORA</strong><br/>
-  Timeless Style. Modern Identity.
-  <br/><br/>
+  Timeless Style. Modern Identity.<br/><br/>
   Developed under <strong>SK Solution</strong>
 </p>
